@@ -40,6 +40,25 @@ What you were trying to accomplish, and any relevant context.
 
 ```
 
+## 2026-11-09 — claude-usage: where Claude's tokens go, measured the same way every time
+
+A one-off measurement of 45 days of Claude Code transcripts found that most
+input is spent deep in long sessions (82% of input tokens sent above 200k
+context) and that re-read prose files cost more than any tool. Measuring it
+took two wrong passes first, so the probe became a tool instead of being
+rediscovered next time.
+
+- Two traps are built in and tested: one API response is logged once per
+  content block, so calls are counted once by message id (summing lines gave
+  27.6B for a true 12.0B); and a screenshot is costed as ~1,500 tokens, not as
+  its base64 text (which made images look like 57% of context).
+- "Context rent" — a result's size times the calls left in its session —
+  ignores compaction, so it is an upper bound; compare shares between runs.
+- Written in Python (stdlib only) rather than bash: it parses JSON lines.
+- `tests/claude-usage-test.sh` covers both traps, the day window, and failing
+  closed on an empty window or a missing folder; each trap check was red-proven
+  by planting the bug.
+
 ## 2026-10-17 — data-dir-registry works from any folder
 
 Run from certo's folder, `data-dir-registry` overwrote the registry with an
