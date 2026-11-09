@@ -8,10 +8,14 @@
 #
 # CRITICAL: stdout is the MCP JSON-RPC channel — nothing may print to it but the
 # server itself. All nvm chatter is silenced / sent to stderr.
+set -euo pipefail
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 # shellcheck source=/dev/null
+# nvm.sh is not safe under `set -u`, so nounset is off while it loads.
+set +u
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" --no-use >/dev/null 2>&1
 { nvm use 24 || nvm use 22 || nvm use node; } >/dev/null 2>&1
+set -u
 
 # Where screenshots, traces and page snapshots land. WITHOUT this the server
 # writes `.playwright-mcp/` into its own cwd — which is wherever the Claude
@@ -23,4 +27,8 @@ export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 export PLAYWRIGHT_MCP_OUTPUT_DIR="${PLAYWRIGHT_MCP_OUTPUT_DIR:-$HOME/data/playwright-mcp}"
 mkdir -p "$PLAYWRIGHT_MCP_OUTPUT_DIR"
 
-exec npx --yes @playwright/mcp@latest "$@"
+# An exact version, started from the npx cache: @latest made every session
+# start ask the registry first, and moved the server under running sessions.
+# To upgrade, change the number (`npm view @playwright/mcp version`) and run
+# tests/playwright-mcp-test.sh, which reaches the registry once to fill the cache.
+exec npx --yes --prefer-offline @playwright/mcp@0.0.84 "$@"

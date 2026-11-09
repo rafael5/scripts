@@ -40,6 +40,22 @@ What you were trying to accomplish, and any relevant context.
 
 ```
 
+## 2026-11-09 — playwright-mcp pinned; file access deliberately left narrow
+
+The wrapper started `@playwright/mcp@latest`, so every session start asked the
+npm registry first and the server could change version under running
+sessions. It now starts 0.0.84 from the npx cache (`--prefer-offline`), held
+by `tests/playwright-mcp-test.sh`; the script is in strict mode, with nounset
+off only while nvm.sh loads.
+
+- Not done: allowing the session scratchpad and `file://` pages. In 45 days 34
+  screenshots were refused for a scratchpad path and 11 `file://` pages were
+  blocked, about 0.1% of input in retries. The server's only switch for either
+  is `--allow-unrestricted-file-access`, which lets the browser open any local
+  file, and the org's agent-code-guard keeps `esig.env` only from Bash, Read,
+  Grep and Glob. Today Playwright's own `file://` block is what keeps the
+  signature codes from a browser call, so it stays.
+
 ## 2026-11-09 — claude-usage: where Claude's tokens go, measured the same way every time
 
 A one-off measurement of 45 days of Claude Code transcripts found that most
