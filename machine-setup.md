@@ -109,7 +109,7 @@ governed by these grants: the public 443 site loaded after the change.
 | app | port | URL | service |
 |---|---|---|---|
 | vdb-explorer published site | 8138 | `https://minty.warg-torino.ts.net/` (`/vdb-explorer/`) | `vdb-explorer.service` |
-| CPRS Configuration Explorer | 8765 | `https://minty.warg-torino.ts.net/cprs-configuration` | `cprs-config-explorer.service` |
+| CPRS Configuration Explorer | 8138 (a copy under `~/data/published/cprs-configuration/`, served by the same origin since 2026-08-30) | `https://minty.warg-torino.ts.net/cprs-configuration/` | `vdb-explorer.service` |
 
 Retired the same day: a manually-started vdb-explorer dev server on 8137
 (it duplicated the published site) and `v-rpc-relay.service`. The unit's text is
