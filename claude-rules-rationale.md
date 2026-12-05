@@ -158,3 +158,13 @@ anywhere may otherwise propose RSM work.
   rules' one exception, the Pages site. Both are true: no workflow FILE is
   sanctioned; the Pages site builds through GitHub's internal pages job.
   `gh-actions-guard` (weekly cron, Monday 04:10) was added as the enforcement.
+
+### Third pass, 2026-12-05 — condensed for per-request cost
+
+`~/.claude/CLAUDE.md` went from 18.2 KB to 14.2 KB. No rule was dropped: the
+boundary, no-stubs, Node/Go, Fable, vdocs and effort passages were shortened to
+their binding form. The full previous text is `~/.claude` (repo
+`minty-claude`) commit `bc5aa6f`, path `CLAUDE.md`. Cut outright as recorded
+elsewhere: the Node and Go toolchain detail (each template's own `CLAUDE.md`),
+the tree-sitter-m prebuild guide pointer, and the vdocs chunk-index detail (the
+vdocs MCP server's own instructions).
