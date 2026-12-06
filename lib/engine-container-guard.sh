@@ -35,7 +35,7 @@ GUARD_INPUT="$(cat 2>/dev/null)" || exit 0
 [ -n "$GUARD_INPUT" ] || exit 0
 
 GUARD_INPUT="$GUARD_INPUT" FORGE_ROOT="${FORGE_ROOT:-$HOME/vista-forge}" python3 - <<'PY'
-import os, sys, re, json
+import os, sys, re, json, subprocess
 
 try:
     d = json.loads(os.environ.get("GUARD_INPUT", "") or "{}")
@@ -47,18 +47,40 @@ cwd = d.get("cwd", "") or ""
 if not cmd:
     sys.exit(0)
 
-# Deliberate, visible exemption: marker AND a non-empty reason.
-if re.search(r"stack-exempt:\s*\S", cmd):
-    sys.exit(0)
-
-# Defer to the org guard inside the org — it gives the better refusal.
 FORGE_ROOT = os.path.realpath(os.environ.get("FORGE_ROOT") or
                               os.path.expanduser("~/vista-forge"))
 try:
     rp = os.path.realpath(cwd) if cwd else ""
 except Exception:
     rp = ""
-if rp and (rp == FORGE_ROOT or rp.startswith(FORGE_ROOT + os.sep)):
+in_org = bool(rp) and (rp == FORGE_ROOT or rp.startswith(FORGE_ROOT + os.sep))
+
+# Outside the org, first apply the org guard's gold-engine rules (vehu, foia*):
+# no marker passes them. If the org guard cannot run, say so and carry on.
+if not in_org:
+    org_guard = os.path.join(FORGE_ROOT, ".github/scripts/hooks/engine-stack-guard.sh")
+    if os.access(org_guard, os.X_OK):
+        try:
+            r = subprocess.run(
+                [org_guard], input=os.environ.get("GUARD_INPUT", ""),
+                capture_output=True, text=True, timeout=20,
+                env=dict(os.environ, GUARD_GOLD_ONLY="1"))
+            if r.returncode == 2:
+                sys.stderr.write(r.stderr)
+                sys.exit(2)
+        except subprocess.SubprocessError as e:
+            sys.stderr.write("engine-container-guard: gold rules SKIPPED (%s failed: %s)\n"
+                             % (org_guard, e))
+    else:
+        sys.stderr.write("engine-container-guard: gold rules SKIPPED (%s missing or not runnable)\n"
+                         % org_guard)
+
+# Deliberate, visible exemption: marker AND a non-empty reason.
+if re.search(r"stack-exempt:\s*\S", cmd):
+    sys.exit(0)
+
+# Defer to the org guard inside the org — it gives the better refusal.
+if in_org:
     sys.exit(0)
 
 # Same skeleton reduction as the org guard, and the same known limitation: a
