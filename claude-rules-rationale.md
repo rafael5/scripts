@@ -168,3 +168,41 @@ their binding form. The full previous text is `~/.claude` (repo
 elsewhere: the Node and Go toolchain detail (each template's own `CLAUDE.md`),
 the tree-sitter-m prebuild guide pointer, and the vdocs chunk-index detail (the
 vdocs MCP server's own instructions).
+
+### Fourth pass, 2026-12-06 — condensed again
+
+`~/.claude/CLAUDE.md` went from 14.2 KB to 10.3 KB. No rule was dropped and
+the no-stubs rules keep their numbers 1–9. The full previous text is
+`~/.claude` (repo `minty-claude`) commit `cac89ec`, path `CLAUDE.md`. Merged:
+the archive section into the filesystem list; the VistA-tooling and M
+sections into one; the memory and skills sections into one. Detail cut from
+the binding form, verbatim:
+
+- Over-engineering precedent: *"(2026-10-07: three held-back test scenarios
+  grew into four proposed rulings before Rafael called it.)"*
+- The org rules' subjects: *"(m/v waterline, actuator vs navigator, naming,
+  protocols, M development defaults)"*.
+- TDD red forms: *"(ImportError / missing routine / assertion error)"*.
+- No-stubs rule 3's example: *"(`source-tag → generate → registry →
+  red-gate`)"*.
+- Fakes: *"A test *fake* is a working simple implementation, which is fine;
+  the stub rule forbids something PRETENDING to be the real thing."*
+- Node: *"(npm, Biome, `node:test`)"*; the contract's section is *"Node
+  version management"*.
+- Go: *"(in vista-forge, wired by `workspace/env.sh`; there the org's commit
+  and `go.work` rules apply)"*.
+- De-GitHub: dated *2026-08-03*; *"(`rafael5`, `vista-forge`,
+  `m-dev-tools`). A new repo is created with Actions enabled"*; *"The
+  templates ship no `.github/`."*
+- Permissions: *"only `Edit(...)` is matched by file-permission checks and it
+  covers every file-editing tool"*.
+- `! rm`: *"(measured 2026-09-06; the prompt shell does it, not an alias)"*.
+- vdocs lake: *"two runs race its databases"*. vdocs binaries: *"An empty
+  search is a retrieval artefact, never a documentation gap."* (also in the
+  vdocs MCP server's own instructions).
+- Skills: *"auto-discovered and already listed in every session"*; *"`ls -l`
+  shows which"*; *"`m-stdlib` and `v-stdlib` link to their library's
+  generated `dist/skill/`"*.
+- Output tuning: *"(the `claude-code-config` skill)"*; the gates named as
+  *"`make check` / `m test` / `m lint` / `make ci`"*; *"(a shell variable when
+  one path is itself too long)"*; *"(e.g. driver-stack work)"*.
