@@ -136,6 +136,20 @@ anywhere may otherwise propose RSM work.
 - "Plain English, never ruling codes" is Rafael's directive of 2026-09-11; its
   example of unexplained jargon was "lane record".
 
+### Terminal instructions (2026-12-11)
+
+The operator ruled one layout for every terminal instruction, after a
+Compass "i" report printed m-driver-sdk v0.37.0's start hint: a refused
+`m engine up` first, then in brackets the two commands that worked, as
+peers. In a terminal only indentation separates prose from what to paste,
+so the command sits alone and indented, and one way leads. The 60-character
+limit was already the rule for commands handed to the operator; it now
+covers every surface. Measured caveat: this shell's `HISTCONTROL` is
+`erasedups:ignoreboth`, so a command pasted with its leading spaces is not
+saved in bash history; the operator kept plain indentation. Applying it to
+`m` and `v` for good needs structured hint fields in m-driver-sdk (a
+contract change and a release), deliberately not built until asked.
+
 ### Memory and skills
 
 - The retired `~/claude/` repo's history is archived at
