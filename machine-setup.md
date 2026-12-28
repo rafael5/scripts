@@ -76,7 +76,7 @@ CPRS Configuration Explorer, and more to come. One model, four rules, adopted
 **Named exception to rule 4: minty's desktop (2026-12-28).** `/desktop` on 443
 is a live login page (Guacamole), public because it has to open on computers
 that can't join the tailnet. Conditions: password plus phone code, a lockout
-per address, and off (`rd off`) when not needed. `rd check` in
+per address, and off (`minty-desktop off`) when not needed. `minty-desktop check` in
 `~/projects/minty/remote-desktop/` fails if it is public anywhere else.
 
 **Named exception to rule 1 — a VM guest cannot reach loopback.**
@@ -116,7 +116,7 @@ governed by these grants: the public 443 site loaded after the change.
 |---|---|---|---|
 | vdb-explorer published site | 8138 | `https://minty.warg-torino.ts.net/` (`/vdb-explorer/`) | `vdb-explorer.service` |
 | CPRS Configuration Explorer | 8138 (a copy under `~/data/published/cprs-configuration/`, served by the same origin since 2026-08-30) | `https://minty.warg-torino.ts.net/cprs-configuration/` | `vdb-explorer.service` |
-| Minty's desktop (Guacamole), added 2026-12-28 | 8146 | `https://minty.warg-torino.ts.net/desktop/` (public while on); port 8445 for the tailnet | `~/projects/minty/remote-desktop/rd` (Docker, plus `remote-desktop-x11vnc.service`) |
+| Minty's desktop (Guacamole), added 2026-12-28 | 8146 | `https://minty.warg-torino.ts.net/desktop/` (public while on); port 8445 for the tailnet | `minty-desktop` (Docker, plus `remote-desktop-x11vnc.service`) |
 
 Retired the same day: a manually-started vdb-explorer dev server on 8137
 (it duplicated the published site) and `v-rpc-relay.service`. The unit's text is
